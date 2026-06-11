@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-06-11T02:03:27.601Z",
+  "baselineCreated": false,
+  "diffRatio": 0,
+  "maxDiffRatio": 0.05,
+  "actualPath": "C:\\Users\\emanu\\VSCode Projects\\Rocket.Chat\\scripts\\validation\\cypress\\artifacts\\screenshots\\transcript-pdf-export-view.png",
+  "baselinePath": "C:\\Users\\emanu\\VSCode Projects\\Rocket.Chat\\scripts\\validation\\cypress\\snapshots\\transcript-pdf-export-view.png",
+  "diffPath": "C:\\Users\\emanu\\VSCode Projects\\Rocket.Chat\\docs\\validation\\evidence\\cypress-transcript-visual-diff.png"
+}

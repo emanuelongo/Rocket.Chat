@@ -1,74 +1,183 @@
 import { expect } from 'chai';
-import { describe, it, beforeEach, after } from 'mocha';
+import { afterEach, beforeEach, describe, it } from 'mocha';
 import proxyquire from 'proxyquire';
 import sinon from 'sinon';
 
-const workOnPdfStub = sinon.stub();
-const queueWorkStub = sinon.stub();
+const coreServices = {
+	OmnichannelTranscript: {
+		workOnPdf: sinon.stub(),
+	},
+	QueueWorker: {
+		queueWork: sinon.stub(),
+	},
+};
 
-const { requestPdfTranscript } = proxyquire
+const { createPdfTranscriptRequestLock, createRequestPdfTranscript, PDF_TRANSCRIPT_REQUEST_LOCK_TTL, requestPdfTranscript } = proxyquire
 	.noCallThru()
 	.load('../../../../../ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts', {
-		'@rocket.chat/core-services': {
-			OmnichannelTranscript: {
-				workOnPdf: workOnPdfStub,
-			},
-			QueueWorker: {
-				queueWork: queueWorkStub,
-			},
-		},
+		'@rocket.chat/core-services': coreServices,
 	});
 
 describe('requestPdfTranscript', () => {
-	const currentTestModeValue = process.env.TEST_MODE;
+	const logger = {
+		info: sinon.stub(),
+	};
+	let workOnPdfStub: sinon.SinonStub;
+	let queueWorkStub: sinon.SinonStub;
+	let testMode: boolean;
+	let requestTranscript: typeof requestPdfTranscript;
 
 	beforeEach(() => {
-		workOnPdfStub.reset();
-		queueWorkStub.reset();
+		workOnPdfStub = coreServices.OmnichannelTranscript.workOnPdf;
+		queueWorkStub = coreServices.QueueWorker.queueWork;
+		workOnPdfStub.resetHistory();
+		queueWorkStub.resetHistory();
+		logger.info.resetHistory();
+		testMode = false;
+		requestTranscript = createRequestPdfTranscript({
+			lockMap: createPdfTranscriptRequestLock(),
+			omnichannelTranscript: coreServices.OmnichannelTranscript,
+			queueWorker: coreServices.QueueWorker,
+			logger,
+			isTestMode: () => testMode,
+		});
 	});
 
-	after(() => {
-		process.env.TEST_MODE = currentTestModeValue;
+	afterEach(() => {
+		sinon.restore();
 	});
 
 	it('should throw an error if room is still open', async () => {
-		await expect(requestPdfTranscript({ open: true }, 'userId')).to.be.rejectedWith('room-still-open');
-	});
-	it('should throw an error if room doesnt have a v property', async () => {
-		await expect(requestPdfTranscript({}, 'userId')).to.be.rejectedWith('improper-room-state');
-	});
-	it('should not allow to request a transcript if it already exists', async () => {
-		const result = await requestPdfTranscript({ _id: 'roomIdxx', v: 1, pdfTranscriptFileId: 'afsdafadsfs' }, 'userId');
-		expect(result).to.be.undefined;
-	});
-	it('should not allow to request a transcript if it was already requested during the previous 15 seconds', async () => {
-		await requestPdfTranscript({ _id: 'roomId', v: 1 }, 'userId');
-		expect(workOnPdfStub.callCount).to.equal(0);
-		expect(queueWorkStub.callCount).to.equal(1);
+		// Arrange
+		const room = { open: true };
 
-		const result = await requestPdfTranscript({ _id: 'roomId', v: 1 }, 'userId');
-		expect(workOnPdfStub.callCount).to.equal(0);
-		expect(queueWorkStub.callCount).to.equal(1);
+		// Act and assert
+		await expect(requestTranscript(room, 'userId')).to.be.rejectedWith('room-still-open');
+		expect(workOnPdfStub.notCalled).to.be.true;
+		expect(queueWorkStub.notCalled).to.be.true;
+	});
+
+	it('should throw an error if room doesnt have a v property', async () => {
+		// Arrange
+		const room = {};
+
+		// Act and assert
+		await expect(requestTranscript(room, 'userId')).to.be.rejectedWith('improper-room-state');
+		expect(workOnPdfStub.notCalled).to.be.true;
+		expect(queueWorkStub.notCalled).to.be.true;
+	});
+
+	it('should not allow to request a transcript if it already exists', async () => {
+		// Arrange
+		const room = { _id: 'roomId', v: 1, pdfTranscriptFileId: 'pdfFileId' };
+
+		// Act
+		const result = await requestTranscript(room, 'userId');
+
+		// Assert
 		expect(result).to.be.undefined;
+		expect(logger.info.calledOnceWithExactly({ msg: 'Transcript already requested', roomId: room._id })).to.be.true;
+		expect(workOnPdfStub.notCalled).to.be.true;
+		expect(queueWorkStub.notCalled).to.be.true;
 	});
+
+	it('should not allow to request a transcript if it was already requested during the previous 15 seconds', async () => {
+		// Arrange
+		const room = { _id: 'roomId', v: 1 };
+
+		// Act
+		await requestTranscript(room, 'userId');
+		const result = await requestTranscript(room, 'userId');
+
+		// Assert
+		expect(result).to.be.undefined;
+		expect(workOnPdfStub.notCalled).to.be.true;
+		expect(queueWorkStub.calledOnce).to.be.true;
+		expect(logger.info.calledWithExactly({ msg: 'Transcript already requested', roomId: room._id })).to.be.true;
+	});
+
+	it('should allow requesting the transcript again when the 15-second lock expires', async () => {
+		// Arrange
+		const clock = sinon.useFakeTimers();
+		const room = { _id: 'roomId', v: 1 };
+		requestTranscript = createRequestPdfTranscript({
+			lockMap: createPdfTranscriptRequestLock(),
+			omnichannelTranscript: coreServices.OmnichannelTranscript,
+			queueWorker: coreServices.QueueWorker,
+			logger,
+			isTestMode: () => false,
+		});
+
+		// Act and assert: first request creates the lock
+		await requestTranscript(room, 'userId');
+		expect(queueWorkStub.calledOnce).to.be.true;
+
+		// Act and assert: one millisecond before expiry is still locked
+		await clock.tickAsync(PDF_TRANSCRIPT_REQUEST_LOCK_TTL - 1);
+		await requestTranscript(room, 'userId');
+		expect(queueWorkStub.calledOnce).to.be.true;
+
+		// Act and assert: at the expiry boundary a new request is accepted
+		await clock.tickAsync(1);
+		await requestTranscript(room, 'userId');
+		expect(queueWorkStub.calledTwice).to.be.true;
+	});
+
 	it('should call workOnPdf if TEST_MODE is true', async () => {
-		process.env.TEST_MODE = 'true';
-		await requestPdfTranscript({ _id: 'roomId-fasdafsdas', v: {} }, 'userId');
+		// Arrange
+		testMode = true;
+		const room = { _id: 'roomId', v: {} };
+
+		// Act
+		await requestTranscript(room, 'userId');
+
+		// Assert
 		expect(
-			workOnPdfStub
-				.getCall(0)
-				.calledWithExactly({ details: { rid: 'roomId-fasdafsdas', userId: 'userId', from: 'omnichannel-transcript' } }),
-		).to.be.true;
-		expect(queueWorkStub.calledOnce).to.be.false;
-	});
-	it('should queue work if TEST_MODE is not set', async () => {
-		delete process.env.TEST_MODE;
-		await requestPdfTranscript({ _id: 'roomId-afsdfaefzv', v: {} }, 'userId');
-		expect(workOnPdfStub.calledOnce).to.be.false;
-		expect(
-			queueWorkStub.getCall(0).calledWithExactly('work', 'omnichannel-transcript.workOnPdf', {
-				details: { rid: 'roomId-afsdfaefzv', userId: 'userId', from: 'omnichannel-transcript' },
+			workOnPdfStub.calledOnceWithExactly({
+				details: { rid: room._id, userId: 'userId', from: 'omnichannel-transcript' },
 			}),
 		).to.be.true;
+		expect(queueWorkStub.notCalled).to.be.true;
+	});
+
+	it('should queue work if TEST_MODE is not set', async () => {
+		// Arrange
+		const room = { _id: 'roomId', v: {} };
+
+		// Act
+		await requestTranscript(room, 'userId');
+
+		// Assert
+		expect(workOnPdfStub.notCalled).to.be.true;
+		expect(
+			queueWorkStub.calledOnceWithExactly('work', 'omnichannel-transcript.workOnPdf', {
+				details: { rid: room._id, userId: 'userId', from: 'omnichannel-transcript' },
+			}),
+		).to.be.true;
+	});
+
+	it('should preserve the production wiring', async () => {
+		// Arrange
+		const previousTestMode = process.env.TEST_MODE;
+		process.env.TEST_MODE = 'true';
+		const room = { _id: 'production-room', v: {} };
+
+		try {
+			// Act
+			await requestPdfTranscript(room, 'userId');
+
+			// Assert
+			expect(
+				workOnPdfStub.calledOnceWithExactly({
+					details: { rid: room._id, userId: 'userId', from: 'omnichannel-transcript' },
+				}),
+			).to.be.true;
+		} finally {
+			if (previousTestMode === undefined) {
+				delete process.env.TEST_MODE;
+			} else {
+				process.env.TEST_MODE = previousTestMode;
+			}
+		}
 	});
 });

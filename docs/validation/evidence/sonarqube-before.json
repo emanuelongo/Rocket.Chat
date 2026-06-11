@@ -1,0 +1,43 @@
+﻿{
+    "generatedAt":  "2026-06-09T11:47:59.1230766-05:00",
+    "sonarUrl":  "http://localhost:9000",
+    "projectKey":  "rocketchat-transcript-before",
+    "projectName":  "Rocket.Chat Transcript PDF - Antes",
+    "qualityGate":  "OK",
+    "qualityGateConditions":  [
+                                  {
+                                      "status":  "OK",
+                                      "metricKey":  "new_violations",
+                                      "comparator":  "GT",
+                                      "errorThreshold":  "0",
+                                      "actualValue":  "0"
+                                  }
+                              ],
+    "measures":  {
+                     "ncloc":  "56",
+                     "complexity":  "9",
+                     "cognitive_complexity":  "6",
+                     "code_smells":  "1",
+                     "bugs":  "0",
+                     "vulnerabilities":  "0",
+                     "security_hotspots":  "0",
+                     "duplicated_lines_density":  "0.0",
+                     "reliability_rating":  "1.0",
+                     "security_rating":  "1.0",
+                     "sqale_rating":  "1.0",
+                     "coverage":  "0.0",
+                     "line_coverage":  "0.0",
+                     "branch_coverage":  null
+                 },
+    "issues":  [
+                   {
+                       "key":  "931d0265-33df-4d74-9bcc-6c332ded7465",
+                       "rule":  "typescript:S1135",
+                       "severity":  "INFO",
+                       "type":  "CODE_SMELL",
+                       "component":  "rocketchat-transcript-before:apps/meteor/ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts",
+                       "line":  26,
+                       "message":  "Complete the task associated to this \"TODO\" comment."
+                   }
+               ]
+}

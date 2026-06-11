@@ -1,0 +1,216 @@
+Started by user unknown or anonymous
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on windows-validation-agent in C:\Users\emanu\VSCode Projects\Rocket.Chat\.runtime\jenkins-agent\workspace\rocketchat-transcript-validation
+[Pipeline] {
+[Pipeline] ws
+Running in C:\Users\emanu\VSCode Projects\Rocket.Chat
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Workspace)
+[Pipeline] powershell
+ M .gitignore
+ M apps/meteor/client/views/room/Header/Omnichannel/QuickActions/QuickActionOptions.tsx
+ M apps/meteor/ee/app/livechat-enterprise/server/api/transcript.ts
+ M apps/meteor/ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts
+ M apps/meteor/tests/e2e/omnichannel/omnichannel-send-pdf-transcript.spec.ts
+ M apps/meteor/tests/e2e/page-objects/fragments/modals/modal.ts
+ M apps/meteor/tests/e2e/page-objects/fragments/modals/omnichannel-close-chat-modal.ts
+ M apps/meteor/tests/unit/server/livechat/lib/requestPdfTranscript.spec.ts
+?? Jenkinsfile.validation
+?? apps/meteor/ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts
+?? apps/meteor/ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts
+?? apps/meteor/tests/end-to-end/api/livechat/features/
+?? apps/meteor/tests/end-to-end/api/livechat/request-pdf-transcript.nonfunctional.spec.ts
+?? apps/meteor/tests/end-to-end/api/livechat/request-pdf-transcript.validation.spec.ts
+?? apps/meteor/tests/end-to-end/api/livechat/support/
+?? apps/meteor/tests/unit/server/livechat/api/
+?? apps/meteor/tsconfig.sonar-validation.json
+?? docs/validation/
+?? scripts/validation/
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests and coverage)
+[Pipeline] powershell
+
+
+  requestPdfTranscript
+    ✔ should throw an error if room is still open
+    ✔ should throw an error if room doesnt have a v property
+    ✔ should not allow to request a transcript if it already exists
+    ✔ should not allow to request a transcript if it was already requested during the previous 15 seconds
+    ✔ should allow requesting the transcript again when the 15-second lock expires
+    ✔ should call workOnPdf if TEST_MODE is true
+    ✔ should queue work if TEST_MODE is not set
+    ✔ should preserve the production wiring
+
+  createRequestPdfTranscriptApiHandler
+    ✔ should reject an unknown room using the minimum projection
+    ✔ should reject a user who cannot access the room
+    ✔ should delegate a valid request to the transcript use case
+    ✔ should propagate errors from the transcript use case
+    ✔ should preserve the authentication, permission and license requirements
+
+  request PDF transcript route registration
+    ✔ should wire the route handler to the room model, authorization and use case (124ms)
+
+
+  14 passing (148ms)
+
+---------------------------------------|---------|----------|---------|---------|-------------------
+File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------------------|---------|----------|---------|---------|-------------------
+All files                              |     100 |    84.84 |     100 |     100 |                   
+ api                                   |     100 |       75 |     100 |     100 |                   
+  requestPdfTranscriptRouteConfig.ts   |     100 |       75 |     100 |     100 | 1-7               
+  transcript.ts                        |     100 |      100 |     100 |     100 |                   
+ lib                                   |     100 |       88 |     100 |     100 |                   
+  ...RequestPdfTranscriptApiHandler.ts |     100 |       80 |     100 |     100 | 1-24              
+  requestPdfTranscript.ts              |     100 |    93.33 |     100 |     100 | 68                
+---------------------------------------|---------|----------|---------|---------|-------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Cypress E2E)
+Stage "Cypress E2E" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Quality Gate)
+[Pipeline] withCredentials
+Masking supported pattern matches of %SONAR_TOKEN%
+[Pipeline] {
+[Pipeline] powershell
+Quality Gate 'Rocket.Chat HU - Coverage 80' requires coverage >= 80% for project 'rocketchat-transcript-ci'.
+16:17:55.048 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+16:17:55.060 INFO  Project root configuration file: NONE
+16:17:55.112 INFO  SonarScanner CLI 8.0.1.6346
+16:17:55.129 INFO  Linux 5.15.167.4-microsoft-standard-WSL2 amd64
+16:18:01.445 INFO  Communicating with SonarQube Community Build 26.3.0.120487
+16:18:01.448 INFO  JRE provisioning: os[linux], arch[x86_64]
+16:18:19.969 INFO  Starting SonarScanner Engine...
+16:18:19.982 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+16:18:23.180 INFO  Load global settings
+16:18:23.526 INFO  Load global settings (done) | time=346ms
+16:18:23.532 INFO  Server id: 147B411E-AZ6thdWX7yidaFqPkPfU
+16:18:23.545 INFO  Loading required plugins
+16:18:23.546 INFO  Load plugins index
+16:18:23.796 INFO  Load plugins index (done) | time=250ms
+16:18:23.797 INFO  Load/download plugins
+16:18:26.214 INFO  Load/download plugins (done) | time=2417ms
+16:18:27.024 INFO  Process project properties
+16:18:27.063 INFO  Process project properties (done) | time=39ms
+16:18:27.093 INFO  Project key: rocketchat-transcript-ci
+16:18:27.094 INFO  Base dir: /usr/src
+16:18:27.094 INFO  Working dir: /tmp/.scannerwork
+16:18:27.116 INFO  Load project settings for component key: 'rocketchat-transcript-ci'
+16:18:27.312 INFO  Load project settings for component key: 'rocketchat-transcript-ci' (done) | time=196ms
+16:18:27.371 INFO  Load quality profiles
+16:18:28.377 INFO  Load quality profiles (done) | time=1006ms
+16:18:28.468 INFO  Load active rules
+16:18:31.720 INFO  Load active rules (done) | time=3251ms
+16:18:31.734 INFO  Load analysis cache
+16:18:31.805 INFO  Load analysis cache (4.4 kB) | time=71ms
+16:18:31.989 INFO  Preprocessing files...
+16:18:32.508 INFO  1 language detected in 4 preprocessed files (done) | time=515ms
+16:18:32.509 INFO  88 files ignored because of inclusion/exclusion patterns
+16:18:32.512 INFO  Loading plugins for detected languages
+16:18:32.513 INFO  Load/download plugins
+16:18:39.517 INFO  Load/download plugins (done) | time=7004ms
+16:18:42.123 INFO  Load project repositories
+16:18:42.513 INFO  Load project repositories (done) | time=390ms
+16:18:42.543 INFO  Indexing files...
+16:18:42.544 INFO  Project configuration:
+16:18:42.545 INFO    Included sources: ee/app/livechat-enterprise/server/api/transcript.ts, ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts, ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts, ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts
+16:18:42.600 INFO  4 files indexed (done) | time=56ms
+16:18:42.601 INFO  Quality profile for ts: Sonar way
+16:18:42.602 INFO  ------------- Run sensors on module Rocket.Chat Transcript PDF - CI
+16:18:42.680 INFO  Load metrics repository
+16:18:42.785 INFO  Load metrics repository (done) | time=105ms
+16:18:43.534 INFO  Sensor IaC hadolint report Sensor [iac]
+16:18:43.538 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=4ms
+16:18:43.539 INFO  Sensor Java Config Sensor [iac]
+16:18:43.549 INFO  There are no files to be analyzed for the Java language
+16:18:43.549 INFO  Sensor Java Config Sensor [iac] (done) | time=10ms
+16:18:43.550 INFO  Sensor IaC Docker Sensor [iac]
+16:18:43.550 INFO  There are no files to be analyzed for the Docker language
+16:18:43.550 INFO  Sensor IaC Docker Sensor [iac] (done) | time=1ms
+16:18:43.551 INFO  Sensor JavaScript/TypeScript analysis [javascript]
+16:18:44.654 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+16:18:44.655 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+16:18:51.933 INFO  Configured Node.js --max-old-space-size=512.
+16:18:51.934 INFO  Using embedded Node.js runtime.
+16:18:51.934 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+16:19:02.075 INFO  Memory configuration: OS (3826 MB), Node.js (608 MB).
+16:19:05.493 INFO  WebSocket client connected on /ws
+16:19:05.501 INFO  Plugin version: [11.8.0.37897]
+16:19:13.487 INFO  Resolving provided TSConfig files using '/usr/src/tsconfig.sonar-validation.json'
+16:19:49.315 INFO  Found 1 tsconfig.json file(s): [/usr/src/tsconfig.sonar-validation.json]
+16:19:49.315 INFO  4 source files to be analyzed
+16:19:49.316 INFO  Creating TypeScript program
+16:19:49.318 INFO  TypeScript(5.9.3) configuration file /usr/src/tsconfig.sonar-validation.json
+16:19:49.320 INFO  4/4 source files have been analyzed
+16:19:49.347 INFO  Hit the cache for 0 out of 4
+16:19:49.348 INFO  Miss the cache for 4 out of 4: ANALYSIS_MODE_INELIGIBLE [4/4]
+16:19:49.349 INFO  Sensor JavaScript/TypeScript analysis [javascript] (done) | time=65799ms
+16:19:49.349 INFO  Sensor CSS Rules [javascript]
+16:19:49.350 INFO  No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+16:19:49.352 INFO  Sensor CSS Rules [javascript] (done) | time=2ms
+16:19:49.353 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+16:19:49.355 INFO  Analysing [/usr/src/coverage/lcov.info]
+16:19:49.384 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=34ms
+16:19:49.385 INFO  Sensor TextAndSecretsSensor [text]
+16:19:49.517 INFO  Available processors: 8
+16:19:49.517 INFO  Using 8 threads for analysis.
+16:19:50.267 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test", "tests", "mock" or "mocks"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+16:19:50.306 INFO  Start fetching files for the text and secrets analysis
+16:19:50.411 INFO  Using Git CLI to retrieve dirty files
+16:19:50.419 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+16:19:50.419 INFO  Starting the text and secrets analysis
+16:19:50.421 INFO  4 source files to be analyzed for the text and secrets analysis
+16:19:50.506 INFO  4/4 source files have been analyzed for the text and secrets analysis
+16:19:50.510 INFO  Sensor TextAndSecretsSensor [text] (done) | time=1125ms
+16:19:50.571 INFO  ------------- Run sensors on project
+16:19:50.953 INFO  Sensor Zero Coverage Sensor
+16:19:50.953 INFO  Sensor Zero Coverage Sensor (done) | time=0ms
+16:19:50.954 INFO  ------------- Gather SCA dependencies on project
+16:19:50.966 INFO  Dependency analysis skipped
+16:19:50.971 INFO  SCM Publisher is disabled
+16:19:50.979 INFO  CPD Executor 1 file had no CPD blocks
+16:19:50.979 INFO  CPD Executor Calculating CPD for 3 files
+16:19:51.001 INFO  CPD Executor CPD calculation finished (done) | time=21ms
+16:19:51.299 INFO  Analysis report generated in 279ms, dir size=278.9 kB
+16:19:51.338 INFO  Analysis report compressed in 37ms, zip size=40.6 kB
+16:19:51.846 INFO  Analysis report uploaded in 508ms
+16:19:51.851 INFO  ------------- Check Quality Gate status
+16:19:51.852 INFO  Waiting for the analysis report to be processed (max 300s)
+16:20:12.755 INFO  QUALITY GATE STATUS: PASSED - View details on http://host.docker.internal:9000/dashboard?id=rocketchat-transcript-ci
+16:20:13.338 INFO  Analysis total time: 1:47.000 s
+16:20:13.343 INFO  SonarScanner Engine completed successfully
+16:20:13.825 INFO  EXECUTION SUCCESS
+16:20:13.946 INFO  Total time: 2:18.793s
+Quality Gate OK. SonarQube coverage: 94%.
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // ws
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

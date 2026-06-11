@@ -62,3 +62,5 @@ storybook-static
 development/tempo-data/
 
 .env
+.runtime/
+scripts/validation/cypress/artifacts/

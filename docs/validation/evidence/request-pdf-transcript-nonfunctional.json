@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-06-10T15:22:40.165Z",
+  "baseUrl": "http://localhost:3000",
+  "security": [
+    {
+      "id": "SEC-OTP-01",
+      "status": 401,
+      "result": "passed"
+    },
+    {
+      "id": "SEC-OTP-02",
+      "status": 403,
+      "result": "passed"
+    },
+    {
+      "id": "SEC-OTP-03",
+      "status": 400,
+      "result": "passed"
+    },
+    {
+      "id": "SEC-OTP-04",
+      "status": 404,
+      "result": "passed"
+    }
+  ],
+  "performance": {
+    "concurrentGeneration": {
+      "requests": 12,
+      "successRate": 1,
+      "medianMs": 155.1229999999996,
+      "p95Ms": 4274.6757
+    },
+    "concurrentIdempotency": {
+      "requests": 25,
+      "successRate": 1,
+      "medianMs": 203.90380000000005,
+      "p95Ms": 316.7380000000012
+    },
+    "generatedFileId": "6a298148b0f2486c5e2aa1a1"
+  }
+}

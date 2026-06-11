@@ -1,0 +1,267 @@
+Started by user unknown or anonymous
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on windows-validation-agent in C:\Users\emanu\VSCode Projects\Rocket.Chat\.runtime\jenkins-agent\workspace\rocketchat-transcript-validation
+[Pipeline] {
+[Pipeline] ws
+Running in C:\Users\emanu\VSCode Projects\Rocket.Chat
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Workspace)
+[Pipeline] powershell
+ M .gitignore
+ M apps/meteor/ee/app/livechat-enterprise/server/api/transcript.ts
+ M apps/meteor/ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts
+ M apps/meteor/tests/unit/server/livechat/lib/requestPdfTranscript.spec.ts
+?? Jenkinsfile.validation
+?? apps/meteor/ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts
+?? apps/meteor/ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts
+?? apps/meteor/tests/end-to-end/api/livechat/features/
+?? apps/meteor/tests/end-to-end/api/livechat/request-pdf-transcript.validation.spec.ts
+?? apps/meteor/tests/end-to-end/api/livechat/support/
+?? apps/meteor/tests/unit/server/livechat/api/
+?? docs/validation/
+?? scripts/validation/
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests and coverage)
+[Pipeline] powershell
+
+
+  requestPdfTranscript
+    ✔ should throw an error if room is still open
+    ✔ should throw an error if room doesnt have a v property
+    ✔ should not allow to request a transcript if it already exists
+    ✔ should not allow to request a transcript if it was already requested during the previous 15 seconds
+    ✔ should allow requesting the transcript again when the 15-second lock expires
+    ✔ should call workOnPdf if TEST_MODE is true
+    ✔ should queue work if TEST_MODE is not set
+    ✔ should preserve the production wiring
+
+  createRequestPdfTranscriptApiHandler
+    ✔ should reject an unknown room using the minimum projection
+    ✔ should reject a user who cannot access the room
+    ✔ should delegate a valid request to the transcript use case
+    ✔ should propagate errors from the transcript use case
+    ✔ should preserve the authentication, permission and license requirements
+
+  request PDF transcript route registration
+    ✔ should wire the route handler to the room model, authorization and use case (121ms)
+
+
+  14 passing (180ms)
+
+---------------------------------------|---------|----------|---------|---------|-------------------
+File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------------------|---------|----------|---------|---------|-------------------
+All files                              |     100 |    84.84 |     100 |     100 |                   
+ api                                   |     100 |       75 |     100 |     100 |                   
+  requestPdfTranscriptRouteConfig.ts   |     100 |       75 |     100 |     100 | 1-7               
+  transcript.ts                        |     100 |      100 |     100 |     100 |                   
+ lib                                   |     100 |       88 |     100 |     100 |                   
+  ...RequestPdfTranscriptApiHandler.ts |     100 |       80 |     100 |     100 | 1-24              
+  requestPdfTranscript.ts              |     100 |    93.33 |     100 |     100 | 68                
+---------------------------------------|---------|----------|---------|---------|-------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Quality Gate)
+[Pipeline] withCredentials
+Masking supported pattern matches of %SONAR_TOKEN%
+[Pipeline] {
+[Pipeline] powershell
+Quality Gate 'Rocket.Chat HU - Coverage 80' requires coverage >= 80% for project 'rocketchat-transcript-ci'.
+18:26:42.658 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+18:26:42.665 INFO  Project root configuration file: NONE
+18:26:42.700 INFO  SonarScanner CLI 8.0.1.6346
+18:26:42.710 INFO  Linux 5.15.167.4-microsoft-standard-WSL2 amd64
+18:26:47.541 INFO  Communicating with SonarQube Community Build 26.3.0.120487
+18:26:47.544 INFO  JRE provisioning: os[linux], arch[x86_64]
+18:26:55.689 INFO  Starting SonarScanner Engine...
+18:26:55.695 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+18:26:57.911 INFO  Load global settings
+18:26:58.477 INFO  Load global settings (done) | time=566ms
+18:26:58.485 INFO  Server id: 147B411E-AZ6thdWX7yidaFqPkPfU
+18:26:58.505 INFO  Loading required plugins
+18:26:58.506 INFO  Load plugins index
+18:26:58.587 INFO  Load plugins index (done) | time=81ms
+18:26:58.588 INFO  Load/download plugins
+18:27:00.445 INFO  Load/download plugins (done) | time=1858ms
+18:27:00.937 INFO  Process project properties
+18:27:00.968 INFO  Process project properties (done) | time=31ms
+18:27:00.988 INFO  Project key: rocketchat-transcript-ci
+18:27:00.989 INFO  Base dir: /usr/src
+18:27:00.989 INFO  Working dir: /tmp/.scannerwork
+18:27:01.008 INFO  Load project settings for component key: 'rocketchat-transcript-ci'
+18:27:01.119 INFO  Load project settings for component key: 'rocketchat-transcript-ci' (done) | time=111ms
+18:27:01.160 INFO  Load quality profiles
+18:27:01.797 INFO  Load quality profiles (done) | time=637ms
+18:27:01.854 INFO  Load active rules
+18:27:04.377 INFO  Load active rules (done) | time=2523ms
+18:27:04.396 INFO  Load analysis cache
+18:27:04.516 INFO  Load analysis cache (4.4 kB) | time=121ms
+18:27:04.872 INFO  Preprocessing files...
+18:27:06.813 INFO  1 language detected in 4 preprocessed files (done) | time=1941ms
+18:27:06.814 INFO  88 files ignored because of inclusion/exclusion patterns
+18:27:06.816 INFO  Loading plugins for detected languages
+18:27:06.817 INFO  Load/download plugins
+18:27:14.136 INFO  Load/download plugins (done) | time=7319ms
+18:27:14.419 INFO  Load project repositories
+18:27:15.074 INFO  Load project repositories (done) | time=655ms
+18:27:15.140 INFO  Indexing files...
+18:27:15.143 INFO  Project configuration:
+18:27:15.145 INFO    Included sources: ee/app/livechat-enterprise/server/api/transcript.ts, ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts, ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts, ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts
+18:27:15.210 INFO  4 files indexed (done) | time=68ms
+18:27:15.212 INFO  Quality profile for ts: Sonar way
+18:27:15.212 INFO  ------------- Run sensors on module Rocket.Chat Transcript PDF - CI
+18:27:15.266 INFO  Load metrics repository
+18:27:15.408 INFO  Load metrics repository (done) | time=142ms
+18:27:16.249 INFO  Sensor IaC hadolint report Sensor [iac]
+18:27:16.250 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+18:27:16.251 INFO  Sensor Java Config Sensor [iac]
+18:27:16.264 INFO  There are no files to be analyzed for the Java language
+18:27:16.265 INFO  Sensor Java Config Sensor [iac] (done) | time=14ms
+18:27:16.265 INFO  Sensor IaC Docker Sensor [iac]
+18:27:16.266 INFO  There are no files to be analyzed for the Docker language
+18:27:16.266 INFO  Sensor IaC Docker Sensor [iac] (done) | time=0ms
+18:27:16.267 INFO  Sensor JavaScript/TypeScript analysis [javascript]
+18:27:17.487 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+18:27:17.488 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+18:27:26.232 INFO  Configured Node.js --max-old-space-size=384.
+18:27:26.232 INFO  Using embedded Node.js runtime.
+18:27:26.233 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+18:27:30.940 INFO  Memory configuration: OS (3826 MB), Node.js (480 MB).
+18:27:31.396 INFO  WebSocket client connected on /ws
+18:27:31.402 INFO  Plugin version: [11.8.0.37897]
+powershell.exe : 18:30:13.174 ERROR The analysis will stop due to the Node.js process running out of memory (heap size limit 480 MB)
+At C:\Users\emanu\VSCode Projects\Rocket.Chat@tmp\durable-1cf606bd\powershellWrapper.ps1:3 char:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (18:30:13.174 ER...e limit 480 MB):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+18:30:13.197 ERROR You can see how Node.js heap usage evolves during analysis with "sonar.javascript.node.debugMemory=true"
+18:30:13.197 ERROR Try setting "sonar.javascript.node.maxspace" to a higher value to increase Node.js heap size limit
+18:30:13.198 ERROR If the problem persists, please report the issue at https://community.sonarsource.com
+18:30:13.253 ERROR Failure during analysis
+java.util.concurrent.CompletionException: java.lang.IllegalStateException: WebSocket connection closed abnormally: 
+	at java.base/java.util.concurrent.CompletableFuture.reportJoin(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.join(Unknown Source)
+	at org.sonar.plugins.javascript.bridge.BridgeServerImpl.analyzeProject(BridgeServerImpl.java:428)
+	at org.sonar.plugins.javascript.analysis.JsTsSensor.analyzeFiles(JsTsSensor.java:118)
+	at org.sonar.plugins.javascript.analysis.AbstractBridgeSensor.execute(AbstractBridgeSensor.java:75)
+	at org.sonar.scanner.sensor.AbstractSensorWrapper.analyse(AbstractSensorWrapper.java:69)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:88)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.lambda$execute$1(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.withModuleStrategy(ModuleSensorsExecutor.java:79)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.scan.SpringModuleScanContainer.doAfterStart(SpringModuleScanContainer.java:80)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scan(SpringProjectScanContainer.java:212)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scanRecursively(SpringProjectScanContainer.java:208)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.doAfterStart(SpringProjectScanContainer.java:178)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.bootstrap.SpringScannerContainer.doAfterStart(SpringScannerContainer.java:348)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.bootstrap.SpringGlobalContainer.doAfterStart(SpringGlobalContainer.java:143)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.bootstrap.ScannerMain.runScannerEngine(ScannerMain.java:157)
+	at org.sonar.scanner.bootstrap.ScannerMain.run(ScannerMain.java:72)
+	at org.sonar.scanner.bootstrap.ScannerMain.main(ScannerMain.java:56)
+Caused by: java.lang.IllegalStateException: WebSocket connection closed abnormally: 
+	at org.sonar.plugins.javascript.analysis.JsTsSensor$AnalyzeProjectHandler.onClose(JsTsSensor.java:244)
+	at org.sonar.plugins.javascript.bridge.JSWebSocketClient.onClose(JSWebSocketClient.java:94)
+	at org.java_websocket.client.WebSocketClient.onWebsocketClose(WebSocketClient.java:688)
+	at org.java_websocket.WebSocketImpl.closeConnection(WebSocketImpl.java:557)
+	at org.java_websocket.WebSocketImpl.closeConnection(WebSocketImpl.java:570)
+	at org.java_websocket.WebSocketImpl.eot(WebSocketImpl.java:622)
+	at org.java_websocket.client.WebSocketClient.run(WebSocketClient.java:546)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+18:30:13.255 ERROR Error in handler execution
+java.lang.IllegalStateException: WebSocket connection closed abnormally: 
+	at org.sonar.plugins.javascript.analysis.JsTsSensor$AnalyzeProjectHandler.onClose(JsTsSensor.java:244)
+	at org.sonar.plugins.javascript.bridge.JSWebSocketClient.onClose(JSWebSocketClient.java:94)
+	at org.java_websocket.client.WebSocketClient.onWebsocketClose(WebSocketClient.java:688)
+	at org.java_websocket.WebSocketImpl.closeConnection(WebSocketImpl.java:557)
+	at org.java_websocket.WebSocketImpl.closeConnection(WebSocketImpl.java:570)
+	at org.java_websocket.WebSocketImpl.eot(WebSocketImpl.java:622)
+	at org.java_websocket.client.WebSocketClient.run(WebSocketClient.java:546)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+18:30:13.257 INFO  Hit the cache for 0 out of 4
+18:30:13.259 INFO  Miss the cache for 4 out of 4: ANALYSIS_MODE_INELIGIBLE [4/4]
+18:30:13.547 ERROR Error during SonarScanner Engine execution
+java.lang.IllegalStateException: Analysis of JS/TS files failed
+	at org.sonar.plugins.javascript.analysis.AbstractBridgeSensor.execute(AbstractBridgeSensor.java:100)
+	at org.sonar.scanner.sensor.AbstractSensorWrapper.analyse(AbstractSensorWrapper.java:69)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:88)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.lambda$execute$1(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.withModuleStrategy(ModuleSensorsExecutor.java:79)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.scan.SpringModuleScanContainer.doAfterStart(SpringModuleScanContainer.java:80)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scan(SpringProjectScanContainer.java:212)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scanRecursively(SpringProjectScanContainer.java:208)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.doAfterStart(SpringProjectScanContainer.java:178)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.bootstrap.SpringScannerContainer.doAfterStart(SpringScannerContainer.java:348)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.bootstrap.SpringGlobalContainer.doAfterStart(SpringGlobalContainer.java:143)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:227)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:206)
+	at org.sonar.scanner.bootstrap.ScannerMain.runScannerEngine(ScannerMain.java:157)
+	at org.sonar.scanner.bootstrap.ScannerMain.run(ScannerMain.java:72)
+	at org.sonar.scanner.bootstrap.ScannerMain.main(ScannerMain.java:56)
+Caused by: java.util.concurrent.CompletionException: java.lang.IllegalStateException: WebSocket connection closed abnormally: 
+	at java.base/java.util.concurrent.CompletableFuture.reportJoin(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.join(Unknown Source)
+	at org.sonar.plugins.javascript.bridge.BridgeServerImpl.analyzeProject(BridgeServerImpl.java:428)
+	at org.sonar.plugins.javascript.analysis.JsTsSensor.analyzeFiles(JsTsSensor.java:118)
+	at org.sonar.plugins.javascript.analysis.AbstractBridgeSensor.execute(AbstractBridgeSensor.java:75)
+	... 22 common frames omitted
+Caused by: java.lang.IllegalStateException: WebSocket connection closed abnormally: 
+	at org.sonar.plugins.javascript.analysis.JsTsSensor$AnalyzeProjectHandler.onClose(JsTsSensor.java:244)
+	at org.sonar.plugins.javascript.bridge.JSWebSocketClient.onClose(JSWebSocketClient.java:94)
+	at org.java_websocket.client.WebSocketClient.onWebsocketClose(WebSocketClient.java:688)
+	at org.java_websocket.WebSocketImpl.closeConnection(WebSocketImpl.java:557)
+	at org.java_websocket.WebSocketImpl.closeConnection(WebSocketImpl.java:570)
+	at org.java_websocket.WebSocketImpl.eot(WebSocketImpl.java:622)
+	at org.java_websocket.client.WebSocketClient.run(WebSocketClient.java:546)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+18:30:13.968 INFO  EXECUTION FAILURE
+18:30:14.113 INFO  Total time: 3:31.328s
+SonarQube analysis or Quality Gate failed.
+At C:\Users\emanu\VSCode Projects\Rocket.Chat\scripts\validation\run-sonarqube-current.ps1:59 char:2
++     throw 'SonarQube analysis or Quality Gate failed.'
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (SonarQube analy...ty Gate failed.:String) [], RuntimeException
+    + FullyQualifiedErrorId : SonarQube analysis or Quality Gate failed.
+ 
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // ws
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

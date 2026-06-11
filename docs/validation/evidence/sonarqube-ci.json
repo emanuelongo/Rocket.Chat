@@ -1,0 +1,30 @@
+﻿{
+    "generatedAt":  "2026-06-10T16:30:22.6474259-05:00",
+    "projectKey":  "rocketchat-transcript-ci",
+    "qualityGate":  "OK",
+    "conditions":  [
+                       {
+                           "status":  "OK",
+                           "metricKey":  "coverage",
+                           "comparator":  "LT",
+                           "errorThreshold":  "80",
+                           "actualValue":  "94.0"
+                       },
+                       {
+                           "status":  "OK",
+                           "metricKey":  "new_violations",
+                           "comparator":  "GT",
+                           "errorThreshold":  "0",
+                           "actualValue":  "0"
+                       }
+                   ],
+    "measures":  {
+                     "coverage":  "94.0",
+                     "bugs":  "0",
+                     "code_smells":  "0",
+                     "duplicated_lines_density":  "0.0",
+                     "branch_coverage":  "84.8",
+                     "vulnerabilities":  "0",
+                     "line_coverage":  "100.0"
+                 }
+}

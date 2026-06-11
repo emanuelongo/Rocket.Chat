@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-06-10T23:06:30.427Z",
+  "roomId": "SqhaE3hfTBC9XmrnR",
+  "fileId": "6a29edf36cac1dcaa2baa208",
+  "thresholds": {
+    "concurrentGenerationP95Ms": 15000,
+    "concurrentIdempotencyP95Ms": 5000,
+    "requiredSuccessRate": 1
+  },
+  "concurrentGeneration": {
+    "requests": 12,
+    "successRate": 1,
+    "medianMs": 2390.3748000000196,
+    "p95Ms": 4381.8711000000185
+  },
+  "concurrentIdempotency": {
+    "requests": 25,
+    "successRate": 1,
+    "medianMs": 826.0372999999963,
+    "p95Ms": 1261.4081000000006
+  }
+}

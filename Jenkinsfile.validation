@@ -1,0 +1,127 @@
+pipeline {
+	agent {
+		node {
+			label 'windows-validation'
+			customWorkspace 'C:\\Users\\emanu\\VSCode Projects\\Rocket.Chat'
+		}
+	}
+
+	options {
+		skipDefaultCheckout(true)
+		disableConcurrentBuilds()
+	}
+
+	parameters {
+		booleanParam(
+			name: 'RUN_CYPRESS_E2E',
+			defaultValue: false,
+			description: 'Ejecuta 6 escenarios Cucumber y 11 pruebas Cypress contra Rocket.Chat en http://127.0.0.1:3000'
+		)
+	}
+
+	stages {
+		stage('Workspace') {
+			steps {
+				powershell '''
+					$ErrorActionPreference = 'Stop'
+					if (-not (Test-Path 'apps\\meteor\\package.json')) {
+						throw 'Rocket.Chat workspace was not found.'
+					}
+					git status --short
+				'''
+			}
+		}
+
+		stage('Unit tests and coverage') {
+			steps {
+				powershell '''
+					$ErrorActionPreference = 'Stop'
+					.\\scripts\\validation\\run-request-pdf-transcript-coverage.ps1
+				'''
+			}
+		}
+
+		stage('Cypress E2E') {
+			when {
+				expression { params.RUN_CYPRESS_E2E }
+			}
+			steps {
+				powershell '''
+					$ErrorActionPreference = 'Stop'
+					.\\scripts\\validation\\run-request-pdf-transcript-cypress-tests.ps1
+				'''
+			}
+		}
+
+		stage('Release Rocket.Chat memory') {
+			when {
+				expression { params.RUN_CYPRESS_E2E }
+			}
+			steps {
+				powershell '''
+					$ErrorActionPreference = 'Stop'
+					$containerName = 'rocketchat-validation-rocketchat-1'
+					$isRunning = docker inspect --format '{{.State.Running}}' $containerName
+					if ($LASTEXITCODE -ne 0) {
+						throw "Container '$containerName' was not found."
+					}
+					if ($isRunning -eq 'true') {
+						docker stop $containerName | Out-Null
+						if ($LASTEXITCODE -ne 0) {
+							throw "Container '$containerName' could not be stopped."
+						}
+					}
+				'''
+			}
+		}
+
+		stage('SonarQube Quality Gate') {
+			steps {
+				withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+					powershell '''
+						$ErrorActionPreference = 'Stop'
+						.\\scripts\\validation\\run-sonarqube-current.ps1 -MinimumCoverage 80
+					'''
+				}
+			}
+		}
+	}
+
+	post {
+		always {
+			archiveArtifacts artifacts: 'apps/meteor/coverage/coverage-summary.json,apps/meteor/coverage/lcov.info,docs/validation/evidence/sonarqube-ci.json,docs/validation/evidence/request-pdf-transcript-e2e.log,docs/validation/evidence/request-pdf-transcript-nonfunctional.json,docs/validation/evidence/request-pdf-transcript-nonfunctional.log,docs/validation/evidence/cypress-transcript-*.json,docs/validation/evidence/cypress-transcript-*.log,docs/validation/evidence/cypress-transcript-*.png,docs/validation/evidence/cypress-ui-transcript.log,docs/validation/evidence/cucumber-transcript-report.json,docs/validation/evidence/cucumber-transcript-report.html,scripts/validation/cypress/snapshots/*.png,docs/validation/evidence/stagehand-transcript-validation.json,docs/validation/evidence/deepeval-transcript-quality.json',
+				allowEmptyArchive: true,
+				fingerprint: true
+		}
+		cleanup {
+			script {
+				if (params.RUN_CYPRESS_E2E) {
+					powershell '''
+						$ErrorActionPreference = 'Stop'
+						$containerName = 'rocketchat-validation-rocketchat-1'
+						docker start $containerName | Out-Null
+						if ($LASTEXITCODE -ne 0) {
+							throw "Container '$containerName' could not be started."
+						}
+
+						$healthUrl = 'http://localhost:3000/api/info'
+						$deadline = (Get-Date).AddMinutes(3)
+						do {
+							try {
+								$response = Invoke-RestMethod -Uri $healthUrl -TimeoutSec 10
+								if ($response.version) {
+									Write-Host "Rocket.Chat $($response.version) is healthy."
+									exit 0
+								}
+							} catch {
+								Start-Sleep -Seconds 5
+							}
+						} while ((Get-Date) -lt $deadline)
+
+						throw "Rocket.Chat did not become healthy at '$healthUrl'."
+					'''
+				}
+			}
+		}
+	}
+}

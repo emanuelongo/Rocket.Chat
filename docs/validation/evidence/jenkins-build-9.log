@@ -1,0 +1,372 @@
+Started by user unknown or anonymous
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on windows-validation-agent in C:\Users\emanu\VSCode Projects\Rocket.Chat\.runtime\jenkins-agent\workspace\rocketchat-transcript-validation
+[Pipeline] {
+[Pipeline] ws
+Running in C:\Users\emanu\VSCode Projects\Rocket.Chat
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Workspace)
+[Pipeline] powershell
+ M .gitignore
+ M apps/meteor/client/views/room/Header/Omnichannel/QuickActions/QuickActionOptions.tsx
+ M apps/meteor/ee/app/livechat-enterprise/server/api/transcript.ts
+ M apps/meteor/ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts
+ M apps/meteor/tests/e2e/omnichannel/omnichannel-send-pdf-transcript.spec.ts
+ M apps/meteor/tests/e2e/page-objects/fragments/modals/modal.ts
+ M apps/meteor/tests/e2e/page-objects/fragments/modals/omnichannel-close-chat-modal.ts
+ M apps/meteor/tests/unit/server/livechat/lib/requestPdfTranscript.spec.ts
+?? Jenkinsfile.validation
+?? apps/meteor/ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts
+?? apps/meteor/ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts
+?? apps/meteor/tests/end-to-end/api/livechat/features/
+?? apps/meteor/tests/end-to-end/api/livechat/request-pdf-transcript.nonfunctional.spec.ts
+?? apps/meteor/tests/end-to-end/api/livechat/request-pdf-transcript.validation.spec.ts
+?? apps/meteor/tests/end-to-end/api/livechat/support/
+?? apps/meteor/tests/unit/server/livechat/api/
+?? apps/meteor/tsconfig.sonar-validation.json
+?? docs/validation/
+?? scripts/validation/
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests and coverage)
+[Pipeline] powershell
+
+
+  requestPdfTranscript
+    ✔ should throw an error if room is still open
+    ✔ should throw an error if room doesnt have a v property
+    ✔ should not allow to request a transcript if it already exists
+    ✔ should not allow to request a transcript if it was already requested during the previous 15 seconds
+    ✔ should allow requesting the transcript again when the 15-second lock expires
+    ✔ should call workOnPdf if TEST_MODE is true
+    ✔ should queue work if TEST_MODE is not set
+    ✔ should preserve the production wiring
+
+  createRequestPdfTranscriptApiHandler
+    ✔ should reject an unknown room using the minimum projection
+    ✔ should reject a user who cannot access the room
+    ✔ should delegate a valid request to the transcript use case
+    ✔ should propagate errors from the transcript use case
+    ✔ should preserve the authentication, permission and license requirements
+
+  request PDF transcript route registration
+    ✔ should wire the route handler to the room model, authorization and use case (174ms)
+
+
+  14 passing (279ms)
+
+---------------------------------------|---------|----------|---------|---------|-------------------
+File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------------------|---------|----------|---------|---------|-------------------
+All files                              |     100 |    84.84 |     100 |     100 |                   
+ api                                   |     100 |       75 |     100 |     100 |                   
+  requestPdfTranscriptRouteConfig.ts   |     100 |       75 |     100 |     100 | 1-7               
+  transcript.ts                        |     100 |      100 |     100 |     100 |                   
+ lib                                   |     100 |       88 |     100 |     100 |                   
+  ...RequestPdfTranscriptApiHandler.ts |     100 |       80 |     100 |     100 | 1-24              
+  requestPdfTranscript.ts              |     100 |    93.33 |     100 |     100 | 68                
+---------------------------------------|---------|----------|---------|---------|-------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Cypress E2E)
+[Pipeline] powershell
+API test administrator ready.
+
+> test
+> cypress run --browser electron --headless
+
+
+[32mâœ”[0m [33mConsole Ninja[0m extension is connected to [33mCypress[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+[33mCypress detected policy settings on your computer that may cause issues.[39m
+[33m[39m
+[33mThe following policies were detected that may prevent Cypress from automating Chrome:[39m
+[33m[39m
+[33m[90m - [33m[94mHKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome\ExtensionSettings[33m[39m
+[33m[39m
+[33mFor more information, see https://on.cypress.io/bad-browser-policy[39m
+
+[90m====================================================================================================[39m
+
+[0m  ([4m[1mRun Starting[22m[24m)[0m
+
+[90m  â”Œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”[39m
+[90m  â”‚[39m [90mCypress:[39m        14.5.4                                                                         [90mâ”‚[39m
+[90m  â”‚[39m [90mBrowser:[39m        Electron 130 [90m(headless)[39m                                                        [90mâ”‚[39m
+[90m  â”‚[39m [90mNode Version:[39m   [0mv22.22.3 [90m(C:\Users\emanu\VSCode Projects\Rocket.Chat\.runtime\node-v22.22[0m      [90mâ”‚[39m
+[90m  â”‚[39m                 [0m.3-win-x64\node.exe)[39m[0m                                                           [90mâ”‚[39m
+[90m  â”‚[39m [90mSpecs:[39m          [0m3 found (transcript-api.cy.js, transcript-security-performance.cy.js, transcri[0m [90mâ”‚[39m
+[90m  â”‚[39m                 [0mpt-ui-accessibility-regression.cy.js)[0m                                          [90mâ”‚[39m
+[90m  â”‚[39m [90mSearched:[39m       [0mcypress/e2e/**/*.cy.js[0m                                                         [90mâ”‚[39m
+[90m  â””[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”˜[39m
+
+
+[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m
+                                                                                                    
+  Running:  [90mtranscript-api.cy.js[39m                                                            [90m(1 of 3)[39m
+
+[0m[0m
+[0m  Transcript PDF API E2E[0m
+  [32m  âˆš[0m[90m E2E-CYP-API-01 rechaza solicitudes sin autenticacion[0m[33m (32304ms)[0m
+  [32m  âˆš[0m[90m E2E-CYP-API-02 rechaza usuarios sin permiso[0m[33m (18865ms)[0m
+  [32m  âˆš[0m[90m E2E-CYP-API-03 rechaza una sala inexistente[0m[90m (2755ms)[0m
+  [32m  âˆš[0m[90m E2E-CYP-API-04 rechaza una sala abierta[0m[33m (20996ms)[0m
+  [32m  âˆš[0m[90m E2E-CYP-API-05 genera el PDF para una sala cerrada y atendida[0m[90m (7832ms)[0m
+  [32m  âˆš[0m[90m E2E-CYP-API-06 conserva la idempotencia cuando el PDF ya existe[0m[90m (919ms)[0m
+
+
+[92m [0m[32m 6 passing[0m[90m (1m)[0m
+
+
+[32m  ([4m[1mResults[22m[24m)[39m
+
+[90m  â”Œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”[39m
+[90m  â”‚[39m [90mTests:[39m        [32m6[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mPassing:[39m      [32m6[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mFailing:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mPending:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mSkipped:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mScreenshots:[39m  [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mVideo:[39m        [32mfalse[39m                                                                            [90mâ”‚[39m
+[90m  â”‚[39m [90mDuration:[39m     [32m1 minute, 25 seconds[39m                                                             [90mâ”‚[39m
+[90m  â”‚[39m [90mSpec Ran:[39m     [32m[32mtranscript-api.cy.js[32m[39m                                                             [90mâ”‚[39m
+[90m  â””[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”˜[39m
+
+
+[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m
+                                                                                                    
+  Running:  [90mtranscript-security-performance.cy.js[39m                                           [90m(2 of 3)[39m
+
+[0m[0m
+[0m  Transcript PDF security and performance[0m
+  [32m  âˆš[0m[90m SEC-CYP-01 rechaza un token falsificado[0m[90m (323ms)[0m
+  [32m  âˆš[0m[90m SEC-CYP-02 rechaza identificadores con forma de inyeccion[0m[90m (224ms)[0m
+  [32m  âˆš[0m[90m SEC-CYP-03 no expone la operacion mediante GET[0m[90m (133ms)[0m
+  [32m  âˆš[0m[90m PERF-CYP-01 soporta concurrencia e idempotencia dentro de los umbrales[0m[33m (11632ms)[0m
+
+
+[92m [0m[32m 4 passing[0m[90m (13s)[0m
+
+
+[32m  ([4m[1mResults[22m[24m)[39m
+
+[90m  â”Œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”[39m
+[90m  â”‚[39m [90mTests:[39m        [32m4[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mPassing:[39m      [32m4[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mFailing:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mPending:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mSkipped:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mScreenshots:[39m  [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mVideo:[39m        [32mfalse[39m                                                                            [90mâ”‚[39m
+[90m  â”‚[39m [90mDuration:[39m     [32m12 seconds[39m                                                                       [90mâ”‚[39m
+[90m  â”‚[39m [90mSpec Ran:[39m     [32m[32mtranscript-security-performance.cy.js[32m[39m                                            [90mâ”‚[39m
+[90m  â””[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”˜[39m
+
+
+[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m
+                                                                                                    
+  Running:  [90mtranscript-ui-accessibility-regression.cy.js[39m                                    [90m(3 of 3)[39m
+
+[0m[0m
+[0m  Transcript PDF UI, accessibility and visual regression[0m
+  [32m  âˆš[0m[90m E2E-CYP-UI-01 solicita el PDF desde Contact Center y valida UX, a11y y regresion[0m[33m (87172ms)[0m
+
+
+[92m [0m[32m 1 passing[0m[90m (1m)[0m
+
+
+[32m  ([4m[1mResults[22m[24m)[39m
+
+[90m  â”Œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”[39m
+[90m  â”‚[39m [90mTests:[39m        [32m1[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mPassing:[39m      [32m1[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mFailing:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mPending:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mSkipped:[39m      [32m0[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mScreenshots:[39m  [32m1[39m                                                                                [90mâ”‚[39m
+[90m  â”‚[39m [90mVideo:[39m        [32mfalse[39m                                                                            [90mâ”‚[39m
+[90m  â”‚[39m [90mDuration:[39m     [32m1 minute, 28 seconds[39m                                                             [90mâ”‚[39m
+[90m  â”‚[39m [90mSpec Ran:[39m     [32m[32mtranscript-ui-accessibility-regression.cy.js[32m[39m                                     [90mâ”‚[39m
+[90m  â””[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”˜[39m
+
+
+[33m  ([4m[1mScreenshots[22m[24m)[39m
+
+[90m [39m -  [0mC:\Users\emanu\VSCode Projects\Rocket.Chat\scripts\validation\cypress\artifacts\[0m      [90m[90m(720x615)[90m[39m
+[90m [39m    [0mscreenshots\transcript-ui-accessibility-regression.cy.js\transcript-pdf-export-v[0m               
+[90m [39m    [0miew.png[0m                                                                                        
+
+
+[90m====================================================================================================[39m
+
+[0m  ([4m[1mRun Finished[22m[24m)[0m
+
+
+[90m   [39m    [90mSpec[39m                                              [90mTests[39m  [90mPassing[39m  [90mFailing[39m  [90mPending[39m  [90mSkipped[39m [90m [39m
+[90m  â”Œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”[39m
+[90m  â”‚[39m [32mâœ”[39m  [0mtranscript-api.cy.js[0m                     [90m01:25[39m        [0m6[0m        [32m6[39m        [90m-[39m        [90m-[39m        [90m-[39m [90mâ”‚[39m
+[90m  â”œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”¤[39m
+[90m  â”‚[39m [32mâœ”[39m  [0mtranscript-security-performance.cy.[0m      [90m00:12[39m        [0m4[0m        [32m4[39m        [90m-[39m        [90m-[39m        [90m-[39m [90mâ”‚[39m
+[90m  â”‚[39m    [0mjs[0m                                                                                          [90mâ”‚[39m
+[90m  â”œ[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”¤[39m
+[90m  â”‚[39m [32mâœ”[39m  [0mtranscript-ui-accessibility-regress[0m      [90m01:28[39m        [0m1[0m        [32m1[39m        [90m-[39m        [90m-[39m        [90m-[39m [90mâ”‚[39m
+[90m  â”‚[39m    [0mion.cy.js[0m                                                                                   [90mâ”‚[39m
+[90m  â””[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”€[39m[90mâ”˜[39m
+[90m   [39m [32mâœ”[39m  [32mAll specs passed![39m                        [90m03:07[39m       [0m11[0m       [32m11[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m [39m
+
+
+DevTools listening on ws://127.0.0.1:62354/devtools/browser/f58daf3e-15e3-4f93-a3aa-dc9e79b98b55
+Couldn't find tsconfig.json. tsconfig-paths will be skipped
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Release Rocket.Chat memory)
+[Pipeline] powershell
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Quality Gate)
+[Pipeline] withCredentials
+Masking supported pattern matches of %SONAR_TOKEN%
+[Pipeline] {
+[Pipeline] powershell
+Quality Gate 'Rocket.Chat HU - Coverage 80' requires coverage >= 80% for project 'rocketchat-transcript-ci'.
+17:36:18.293 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+17:36:18.324 INFO  Project root configuration file: NONE
+17:36:18.440 INFO  SonarScanner CLI 8.0.1.6346
+17:36:18.471 INFO  Linux 5.15.167.4-microsoft-standard-WSL2 amd64
+17:36:30.290 INFO  Communicating with SonarQube Community Build 26.3.0.120487
+17:36:30.294 INFO  JRE provisioning: os[linux], arch[x86_64]
+17:36:56.073 INFO  Starting SonarScanner Engine...
+17:36:56.152 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+17:37:06.720 INFO  Load global settings
+17:37:09.462 INFO  Load global settings (done) | time=2741ms
+17:37:09.479 INFO  Server id: 147B411E-AZ6thdWX7yidaFqPkPfU
+17:37:09.556 INFO  Loading required plugins
+17:37:09.559 INFO  Load plugins index
+17:37:10.282 INFO  Load plugins index (done) | time=723ms
+17:37:10.283 INFO  Load/download plugins
+17:37:14.897 INFO  Load/download plugins (done) | time=4612ms
+17:37:16.589 INFO  Process project properties
+17:37:16.682 INFO  Process project properties (done) | time=94ms
+17:37:16.812 INFO  Project key: rocketchat-transcript-ci
+17:37:16.814 INFO  Base dir: /usr/src
+17:37:16.815 INFO  Working dir: /tmp/.scannerwork
+17:37:16.888 INFO  Load project settings for component key: 'rocketchat-transcript-ci'
+17:37:17.372 INFO  Load project settings for component key: 'rocketchat-transcript-ci' (done) | time=483ms
+17:37:17.520 INFO  Load quality profiles
+17:37:19.488 INFO  Load quality profiles (done) | time=1967ms
+17:37:21.053 INFO  Load active rules
+17:37:27.930 INFO  Load active rules (done) | time=6879ms
+17:37:27.969 INFO  Load analysis cache
+17:37:28.807 INFO  Load analysis cache (4.4 kB) | time=837ms
+17:37:30.237 INFO  Preprocessing files...
+17:37:32.678 INFO  1 language detected in 4 preprocessed files (done) | time=2424ms
+17:37:32.679 INFO  88 files ignored because of inclusion/exclusion patterns
+17:37:32.691 INFO  Loading plugins for detected languages
+17:37:32.693 INFO  Load/download plugins
+17:37:53.194 INFO  Load/download plugins (done) | time=20498ms
+17:37:54.345 INFO  Load project repositories
+17:37:55.111 INFO  Load project repositories (done) | time=765ms
+17:37:55.207 INFO  Indexing files...
+17:37:55.208 INFO  Project configuration:
+17:37:55.211 INFO    Included sources: ee/app/livechat-enterprise/server/api/transcript.ts, ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts, ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts, ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts
+17:37:55.367 INFO  4 files indexed (done) | time=157ms
+17:37:55.369 INFO  Quality profile for ts: Sonar way
+17:37:55.371 INFO  ------------- Run sensors on module Rocket.Chat Transcript PDF - CI
+17:37:55.474 INFO  Load metrics repository
+17:37:55.643 INFO  Load metrics repository (done) | time=168ms
+17:38:00.114 INFO  Sensor IaC hadolint report Sensor [iac]
+17:38:00.130 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=6ms
+17:38:00.136 INFO  Sensor Java Config Sensor [iac]
+17:38:00.160 INFO  There are no files to be analyzed for the Java language
+17:38:00.162 INFO  Sensor Java Config Sensor [iac] (done) | time=50ms
+17:38:00.173 INFO  Sensor IaC Docker Sensor [iac]
+17:38:00.180 INFO  There are no files to be analyzed for the Docker language
+17:38:00.184 INFO  Sensor IaC Docker Sensor [iac] (done) | time=10ms
+17:38:00.191 INFO  Sensor JavaScript/TypeScript analysis [javascript]
+17:38:03.638 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+17:38:03.640 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+17:38:20.644 INFO  Configured Node.js --max-old-space-size=512.
+17:38:20.650 INFO  Using embedded Node.js runtime.
+17:38:20.656 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+17:38:47.648 INFO  Memory configuration: OS (3826 MB), Node.js (608 MB).
+17:38:48.030 INFO  WebSocket client connected on /ws
+17:38:48.048 INFO  Plugin version: [11.8.0.37897]
+17:38:59.974 INFO  Resolving provided TSConfig files using '/usr/src/tsconfig.sonar-validation.json'
+17:40:34.390 INFO  Found 1 tsconfig.json file(s): [/usr/src/tsconfig.sonar-validation.json]
+17:40:34.411 INFO  4 source files to be analyzed
+17:40:34.414 INFO  Creating TypeScript program
+17:40:34.415 INFO  TypeScript(5.9.3) configuration file /usr/src/tsconfig.sonar-validation.json
+17:40:34.427 INFO  4/4 source files have been analyzed
+17:40:34.538 INFO  Hit the cache for 0 out of 4
+17:40:34.550 INFO  Miss the cache for 4 out of 4: ANALYSIS_MODE_INELIGIBLE [4/4]
+17:40:34.565 INFO  Sensor JavaScript/TypeScript analysis [javascript] (done) | time=154374ms
+17:40:34.579 INFO  Sensor CSS Rules [javascript]
+17:40:34.614 INFO  No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+17:40:34.616 INFO  Sensor CSS Rules [javascript] (done) | time=31ms
+17:40:34.624 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+17:40:34.641 INFO  Analysing [/usr/src/coverage/lcov.info]
+17:40:34.787 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=185ms
+17:40:34.792 INFO  Sensor TextAndSecretsSensor [text]
+17:40:35.031 INFO  Available processors: 8
+17:40:35.038 INFO  Using 8 threads for analysis.
+17:40:36.752 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test", "tests", "mock" or "mocks"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+17:40:36.874 INFO  Start fetching files for the text and secrets analysis
+17:40:36.946 INFO  Using Git CLI to retrieve dirty files
+17:40:36.966 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+17:40:37.906 INFO  Starting the text and secrets analysis
+17:40:37.907 INFO  4 source files to be analyzed for the text and secrets analysis
+17:40:37.909 INFO  4/4 source files have been analyzed for the text and secrets analysis
+17:40:37.912 INFO  Sensor TextAndSecretsSensor [text] (done) | time=2273ms
+17:40:37.913 INFO  ------------- Run sensors on project
+17:40:37.914 INFO  Sensor Zero Coverage Sensor
+17:40:37.914 INFO  Sensor Zero Coverage Sensor (done) | time=1ms
+17:40:37.915 INFO  ------------- Gather SCA dependencies on project
+17:40:37.916 INFO  Dependency analysis skipped
+17:40:37.917 INFO  SCM Publisher is disabled
+17:40:37.922 INFO  CPD Executor 1 file had no CPD blocks
+17:40:37.923 INFO  CPD Executor Calculating CPD for 3 files
+17:40:37.945 INFO  CPD Executor CPD calculation finished (done) | time=47ms
+17:40:38.427 INFO  Analysis report generated in 443ms, dir size=278.9 kB
+17:40:38.532 INFO  Analysis report compressed in 103ms, zip size=40.6 kB
+17:40:42.860 INFO  Analysis report uploaded in 4327ms
+17:40:42.874 INFO  ------------- Check Quality Gate status
+17:40:42.876 INFO  Waiting for the analysis report to be processed (max 300s)
+17:41:30.560 INFO  QUALITY GATE STATUS: PASSED - View details on http://host.docker.internal:9000/dashboard?id=rocketchat-transcript-ci
+17:41:31.832 INFO  Analysis total time: 4:16.732 s
+17:41:31.843 INFO  SonarScanner Engine completed successfully
+17:41:32.634 INFO  EXECUTION SUCCESS
+17:41:32.920 INFO  Total time: 5:14.391s
+Quality Gate OK. SonarQube coverage: 94%.
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Recording fingerprints
+[Pipeline] script
+[Pipeline] {
+[Pipeline] powershell
+Rocket.Chat 8.0 is healthy.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // ws
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

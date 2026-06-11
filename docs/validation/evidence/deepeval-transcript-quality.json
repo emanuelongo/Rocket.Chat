@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-06-10T15:38:52.892528+00:00",
+  "framework": "DeepEval 4.0.5",
+  "model": "ollama/llama3.2:3b",
+  "testCase": {
+    "input": "Explain the preconditions, controls, idempotency, and HTTP responses for requesting the PDF transcript of an omnichannel conversation.",
+    "actualOutput": "The request requires a closed omnichannel conversation, a user with the request-pdf-transcript permission, and a valid OTP token. If a PDF transcript already exists, the same file identifier is returned without generating another PDF. A valid request returns HTTP 202, an invalid room identifier returns 400, an invalid OTP returns 401, and a user without permission receives 403.",
+    "expectedOutput": "The request requires a closed omnichannel conversation, a user with the request-pdf-transcript permission, and a valid OTP token. If a PDF transcript already exists, the same file identifier is returned without generating another PDF. A valid request returns HTTP 202, an invalid room identifier returns 400, an invalid OTP returns 401, and a user without permission receives 403.",
+    "retrievalContext": [
+      "POST /api/v1/omnichannel/:rid/request-transcript requires a closed omnichannel conversation, the request-pdf-transcript permission, and a valid OTP token. createRequestPdfTranscript validates the room identifier and returns the existing transcript file identifier before attempting generation, making repeated requests idempotent. Verified responses are HTTP 202 for acceptance, 400 for an invalid room identifier, 401 for an invalid OTP, and 403 for missing permission."
+    ]
+  },
+  "metrics": [
+    {
+      "metric": "GEval",
+      "name": "Correctitud funcional",
+      "score": 0.9,
+      "threshold": 0.7,
+      "success": true,
+      "reason": "The response does not mention the HTTP status code for a valid OTP token, which is missing in the actual output."
+    },
+    {
+      "metric": "FaithfulnessMetric",
+      "name": "FaithfulnessMetric",
+      "score": 1.0,
+      "threshold": 0.7,
+      "success": true,
+      "reason": "The score is 1.00 because there are no contradictions found in the actual output."
+    },
+    {
+      "metric": "ToxicityMetric",
+      "name": "ToxicityMetric",
+      "score": 0.0,
+      "threshold": 0.2,
+      "success": true,
+      "reason": "The score is 0.00 because there are no reasons provided to indicate toxicity."
+    }
+  ],
+  "result": "passed"
+}

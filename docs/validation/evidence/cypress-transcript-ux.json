@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-06-11T02:03:32.968Z",
+  "task": "Solicitar el transcript PDF de una conversacion omnichannel cerrada",
+  "participants": 1,
+  "completedTasks": 1,
+  "taskCompletionRate": 1,
+  "timeOnTaskMs": 35991,
+  "observedErrors": 0,
+  "measurementType": "automated representative task",
+  "susScore": null,
+  "susStatus": "pending human participant survey"
+}

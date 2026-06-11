@@ -1,0 +1,42 @@
+﻿{
+    "generatedAt":  "2026-06-09T11:47:59.4853540-05:00",
+    "sonarUrl":  "http://localhost:9000",
+    "projectKey":  "rocketchat-transcript-after",
+    "projectName":  "Rocket.Chat Transcript PDF - Despues",
+    "qualityGate":  "OK",
+    "qualityGateConditions":  [
+                                  {
+                                      "status":  "OK",
+                                      "metricKey":  "coverage",
+                                      "comparator":  "LT",
+                                      "errorThreshold":  "80",
+                                      "actualValue":  "94.0"
+                                  },
+                                  {
+                                      "status":  "OK",
+                                      "metricKey":  "new_violations",
+                                      "comparator":  "GT",
+                                      "errorThreshold":  "0",
+                                      "actualValue":  "0"
+                                  }
+                              ],
+    "measures":  {
+                     "ncloc":  "108",
+                     "complexity":  "16",
+                     "cognitive_complexity":  "6",
+                     "code_smells":  "0",
+                     "bugs":  "0",
+                     "vulnerabilities":  "0",
+                     "security_hotspots":  "0",
+                     "duplicated_lines_density":  "0.0",
+                     "reliability_rating":  "1.0",
+                     "security_rating":  "1.0",
+                     "sqale_rating":  "1.0",
+                     "coverage":  "94.0",
+                     "line_coverage":  "100.0",
+                     "branch_coverage":  "84.8"
+                 },
+    "issues":  [
+
+               ]
+}

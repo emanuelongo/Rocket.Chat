@@ -1,0 +1,18 @@
+{
+	"compilerOptions": {
+		"allowJs": false,
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"noEmit": true,
+		"noResolve": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"target": "ES2022"
+	},
+	"files": [
+		"ee/app/livechat-enterprise/server/api/transcript.ts",
+		"ee/app/livechat-enterprise/server/api/requestPdfTranscriptRouteConfig.ts",
+		"ee/app/livechat-enterprise/server/lib/createRequestPdfTranscriptApiHandler.ts",
+		"ee/app/livechat-enterprise/server/lib/requestPdfTranscript.ts"
+	]
+}

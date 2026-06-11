@@ -1,0 +1,563 @@
+[
+  {
+    "description": "  As an authorized omnichannel agent\n  I want to request the PDF transcript of a closed conversation\n  So that the conversation can be retained as auditable evidence",
+    "elements": [
+      {
+        "description": "",
+        "id": "request-an-omnichannel-pdf-transcript;reject-a-request-without-authentication",
+        "keyword": "Scenario",
+        "line": 8,
+        "name": "Reject a request without authentication",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 18004000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 9,
+            "name": "the requester is not authenticated",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 72000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "the requester asks for a PDF transcript",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 248000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "the API responds with status 401",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 149000000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 95000000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@HU-RC-OTP-001",
+            "line": 1
+          },
+          {
+            "name": "@omnichannel",
+            "line": 1
+          },
+          {
+            "name": "@transcript-pdf",
+            "line": 1
+          },
+          {
+            "name": "@E2E-OTP-01",
+            "line": 7
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "request-an-omnichannel-pdf-transcript;reject-a-requester-without-permission",
+        "keyword": "Scenario",
+        "line": 14,
+        "name": "Reject a requester without permission",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 11453000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 15,
+            "name": "an authenticated user without the request-pdf-transcript permission",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1485000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 16,
+            "name": "the user asks for a PDF transcript",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 122000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 17,
+            "name": "the API responds with status 403",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 47000000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 599000000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@HU-RC-OTP-001",
+            "line": 1
+          },
+          {
+            "name": "@omnichannel",
+            "line": 1
+          },
+          {
+            "name": "@transcript-pdf",
+            "line": 1
+          },
+          {
+            "name": "@E2E-OTP-02",
+            "line": 13
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "request-an-omnichannel-pdf-transcript;reject-an-unknown-room",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "Reject an unknown room",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 9705000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 21,
+            "name": "an authenticated administrator",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 185000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "the requested room does not exist",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 96000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 23,
+            "name": "the administrator asks for a PDF transcript",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 347000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 24,
+            "name": "the API responds with status 400",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 119000000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 33000000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@HU-RC-OTP-001",
+            "line": 1
+          },
+          {
+            "name": "@omnichannel",
+            "line": 1
+          },
+          {
+            "name": "@transcript-pdf",
+            "line": 1
+          },
+          {
+            "name": "@E2E-OTP-03",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "request-an-omnichannel-pdf-transcript;reject-an-open-omnichannel-room",
+        "keyword": "Scenario",
+        "line": 27,
+        "name": "Reject an open omnichannel room",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 9258000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 28,
+            "name": "an open omnichannel room",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 859000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 29,
+            "name": "the administrator asks for its PDF transcript",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 116000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 30,
+            "name": "the API responds with status 400",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 45000000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 1053000000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@HU-RC-OTP-001",
+            "line": 1
+          },
+          {
+            "name": "@omnichannel",
+            "line": 1
+          },
+          {
+            "name": "@transcript-pdf",
+            "line": 1
+          },
+          {
+            "name": "@E2E-OTP-04",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "request-an-omnichannel-pdf-transcript;generate-a-pdf-transcript-for-a-closed-served-room",
+        "keyword": "Scenario",
+        "line": 33,
+        "name": "Generate a PDF transcript for a closed served room",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 10149000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 34,
+            "name": "a closed omnichannel room that was served by an agent",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1411000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 35,
+            "name": "the agent asks for its PDF transcript",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1816000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 36,
+            "name": "the API responds with status 200",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 37,
+            "name": "the room receives a pdfTranscriptFileId",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 436000000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 619000000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@HU-RC-OTP-001",
+            "line": 1
+          },
+          {
+            "name": "@omnichannel",
+            "line": 1
+          },
+          {
+            "name": "@transcript-pdf",
+            "line": 1
+          },
+          {
+            "name": "@E2E-OTP-05",
+            "line": 32
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "request-an-omnichannel-pdf-transcript;accept-an-idempotent-request-when-the-transcript-exists",
+        "keyword": "Scenario",
+        "line": 40,
+        "name": "Accept an idempotent request when the transcript exists",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 9292000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 41,
+            "name": "a room with an existing PDF transcript",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9769000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 42,
+            "name": "the agent asks for the PDF transcript again",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 114000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 43,
+            "name": "the API responds with status 200",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 49000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "no duplicate transcript is generated",
+            "match": {
+              "location": "not available:0"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 400000000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 630000000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@HU-RC-OTP-001",
+            "line": 1
+          },
+          {
+            "name": "@omnichannel",
+            "line": 1
+          },
+          {
+            "name": "@transcript-pdf",
+            "line": 1
+          },
+          {
+            "name": "@E2E-OTP-06",
+            "line": 39
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "request-an-omnichannel-pdf-transcript",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Request an omnichannel PDF transcript",
+    "tags": [
+      {
+        "name": "@HU-RC-OTP-001",
+        "line": 1
+      },
+      {
+        "name": "@omnichannel",
+        "line": 1
+      },
+      {
+        "name": "@transcript-pdf",
+        "line": 1
+      }
+    ],
+    "uri": "cypress\\e2e\\request-pdf-transcript.feature"
+  }
+]

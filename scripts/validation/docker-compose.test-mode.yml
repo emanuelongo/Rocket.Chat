@@ -1,0 +1,4 @@
+services:
+  rocketchat:
+    environment:
+      TEST_MODE: api

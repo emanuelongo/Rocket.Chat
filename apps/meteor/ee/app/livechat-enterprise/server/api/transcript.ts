@@ -1,37 +1,26 @@
-import type { IOmnichannelRoom } from '@rocket.chat/core-typings';
 import { LivechatRooms } from '@rocket.chat/models';
 
 import { API } from '../../../../../app/api/server';
 import { canAccessRoomAsync } from '../../../../../app/authorization/server/functions/canAccessRoom';
+import { createRequestPdfTranscriptApiHandler } from '../lib/createRequestPdfTranscriptApiHandler';
 import { requestPdfTranscript } from '../lib/requestPdfTranscript';
+import { REQUEST_PDF_TRANSCRIPT_ROUTE, requestPdfTranscriptRouteConfig } from './requestPdfTranscriptRouteConfig';
 
-API.v1.addRoute(
-	'omnichannel/:rid/request-transcript',
-	{ authRequired: true, permissionsRequired: ['request-pdf-transcript'], license: ['livechat-enterprise'] },
-	{
-		async post() {
-			const room = await LivechatRooms.findOneById<Pick<IOmnichannelRoom, '_id' | 'open' | 'v' | 't' | 'pdfTranscriptFileId'>>(
-				this.urlParams.rid,
-				{
-					projection: { _id: 1, open: 1, v: 1, t: 1, pdfTranscriptFileId: 1 },
-				},
-			);
-			if (!room) {
-				throw new Error('error-invalid-room');
-			}
+const requestPdfTranscriptApiHandler = createRequestPdfTranscriptApiHandler({
+	findRoomById: (rid, options) => LivechatRooms.findOneById(rid, options),
+	canAccessRoom: (room, userId) => canAccessRoomAsync(room, { _id: userId }),
+	requestPdfTranscript,
+});
 
-			if (!(await canAccessRoomAsync(room, { _id: this.userId }))) {
-				throw new Error('error-not-allowed');
-			}
+API.v1.addRoute(REQUEST_PDF_TRANSCRIPT_ROUTE, requestPdfTranscriptRouteConfig, {
+	async post() {
+		// Flow is as follows:
+		// 1. On Test Mode, call Transcript.workOnPdf directly
+		// 2. On Normal Mode, call QueueWorker.queueWork to queue the work
+		// 3. OmnichannelTranscript.workOnPdf will be called by the worker to generate the transcript
+		// 4. We be happy :)
+		await requestPdfTranscriptApiHandler({ rid: this.urlParams.rid, userId: this.userId });
 
-			// Flow is as follows:
-			// 1. On Test Mode, call Transcript.workOnPdf directly
-			// 2. On Normal Mode, call QueueWorker.queueWork to queue the work
-			// 3. OmnichannelTranscript.workOnPdf will be called by the worker to generate the transcript
-			// 4. We be happy :)
-			await requestPdfTranscript(room, this.userId);
-
-			return API.v1.success();
-		},
+		return API.v1.success();
 	},
-);
+});

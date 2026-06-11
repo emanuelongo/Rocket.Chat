@@ -13,9 +13,10 @@ type QuickActionOptionsProps = {
 	action: (id: string) => void;
 	room: IOmnichannelRoom;
 	icon: IconName;
+	title: string;
 };
 
-const QuickActionOptions = ({ options, room, action, icon, ...props }: QuickActionOptionsProps) => {
+const QuickActionOptions = ({ options, room, action, icon, title, ...props }: QuickActionOptionsProps) => {
 	const { t } = useTranslation();
 	const reference = useRef(null);
 	const target = useRef(null);
@@ -28,19 +29,27 @@ const QuickActionOptions = ({ options, room, action, icon, ...props }: QuickActi
 
 	return (
 		<>
-			<HeaderToolbarAction ref={reference} icon={icon} onClick={() => toggle()} secondary={isVisible} {...props} />
+			<HeaderToolbarAction ref={reference} icon={icon} title={title} onClick={() => toggle()} secondary={isVisible} {...props} />
 			{isVisible && (
 				<Dropdown reference={reference} ref={target}>
-					{options.map(({ id, label, validate }) => {
-						const { value: valid = true, tooltip } = validate?.(room) || {};
-						return (
-							<Option key={id} onClick={handleClick(id)} disabled={!valid} title={!valid && tooltip ? t(tooltip) : undefined}>
-								<Box fontScale='p2m' minWidth='180px'>
-									{t(label)}
-								</Box>
-							</Option>
-						);
-					})}
+					<Box is='ul' role='listbox' aria-label={title}>
+						{options.map(({ id, label, validate }) => {
+							const { value: valid = true, tooltip } = validate?.(room) || {};
+							return (
+								<Option
+									key={id}
+									role='option'
+									onClick={handleClick(id)}
+									disabled={!valid}
+									title={!valid && tooltip ? t(tooltip) : undefined}
+								>
+									<Box fontScale='p2m' minWidth='180px'>
+										{t(label)}
+									</Box>
+								</Option>
+							);
+						})}
+					</Box>
 				</Dropdown>
 			)}
 		</>

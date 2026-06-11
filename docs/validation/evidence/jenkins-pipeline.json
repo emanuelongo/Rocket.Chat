@@ -1,0 +1,9 @@
+﻿{
+    "generatedAt":  "2026-06-10T16:31:22.8257202-05:00",
+    "job":  "rocketchat-transcript-validation",
+    "build":  11,
+    "result":  "SUCCESS",
+    "runCypressE2E":  true,
+    "url":  "http://localhost:8080/job/rocketchat-transcript-validation/11/",
+    "log":  "docs/validation/evidence/jenkins-build-11.log"
+}
